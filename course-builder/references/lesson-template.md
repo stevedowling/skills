@@ -72,7 +72,7 @@ Target length: a lesson should be readable in 10–15 minutes. If it's longer, s
 
 ---
 
-⬅️ [Previous: <title>](<relative-path>) · 🗺️ [Course map](../README.md) · ➡️ [Next: <title>](<relative-path>)
+⬅️ [Previous: <title>](<relative-path>) · 🏠 [Course home](../README.md) · ➡️ [Next: <title>](<relative-path>)
 ````
 
 ## Notes on filling the template

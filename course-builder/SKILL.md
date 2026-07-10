@@ -13,7 +13,7 @@ The learner has a non-linear brain and does not absorb big walls of text. This s
 
 - **Chunk ruthlessly.** No section longer than ~5 short paragraphs. If an explanation is getting long, it wants to be a diagram, a table, a code sample, or two smaller sections.
 - **Show before tell.** Lead with a diagram, an annotated code snippet, or a concrete example - then explain it. Abstract prose first is the failure mode.
-- **Support jumping around.** Every course gets a visual map with prerequisite arrows so the learner can see what depends on what and pick their own path. Never assume they read the previous page.
+- **Support jumping around.** The course home's module table spells out each module's prerequisites so the learner can see what depends on what and pick their own path. Never assume they read the previous page.
 - **Depth on demand.** Put deep-dives, solutions, and quiz answers inside `<details>` blocks so the main flow stays light and the reader chooses when to go deeper.
 - **Do, don't just read.** Every lesson ends with a hands-on exercise and a short checkpoint quiz. Learning happens in the doing.
 - **No em-dashes.** Never use "—" anywhere in course content; it's a hard style preference. Use a plain hyphen with spaces, a comma, a colon, or split the sentence.
@@ -37,8 +37,7 @@ Before writing anything, make sure the course reflects the topic *as it is today
 Create the course directory (inside the repo area the user indicates - e.g. `PersonalDevelopment/Dev/<Topic>/`) with a `README.md` containing:
 
 - **One-line pitch** - what you'll be able to do after this course.
-- **Course map** - a Mermaid flowchart of modules with prerequisite arrows. Modules that don't depend on each other should visibly branch, inviting non-linear exploration. (GitHub sandboxes Mermaid interactivity, so nodes can't be links - the map shows the shape, the module table right below it carries the links.)
-- **Module table** - number, title (linked to the module), one-line "what you'll build/learn", status (✅ written / 📝 planned).
+- **Module table** - number, title (linked to the module), one-line "what you'll build/learn", a "Builds on" column listing prerequisite module numbers (so independent modules are visibly skippable), and status (✅ written / 📝 planned).
 - **Progress tracker** - a GitHub task list (`- [ ]`) of modules; GitHub renders these as real checkboxes the learner ticks by editing the file.
 
 ### 4. Write Module 1 in full, stub the rest
@@ -49,7 +48,7 @@ For every other module, create just its `README.md` stub: learning objectives, p
 
 ### 5. Wire up navigation
 
-- Every lesson gets a nav footer: `⬅️ Previous · 🗺️ Course map · Next ➡️` using relative links.
+- Every lesson gets a nav footer: `⬅️ Previous · 🏠 Course home · Next ➡️` using relative links.
 - Link the new course from the repo's root `README.md` index if one exists.
 - Use **relative links everywhere** so navigation works on github.com, in clones, and in editors alike.
 
@@ -57,15 +56,15 @@ For every other module, create just its `README.md` stub: learning objectives, p
 
 When asked to write the next module (or a specific one):
 
-1. Read the course `README.md` (map, module table) and skim the most recent written module - match its voice, depth, and formatting exactly. A course that changes personality halfway through is jarring.
+1. Read the course `README.md` (module table) and skim the most recent written module - match its voice, depth, and formatting exactly. A course that changes personality halfway through is jarring.
 2. Write the module's lessons per the template.
-3. Update the course home: flip the module's status to ✅, and make sure the map still reflects reality.
+3. Update the course home: flip the module's status to ✅, and make sure the module table still reflects reality.
 
 ## Directory layout
 
 ```
 <Topic>/
-├── README.md                  # course home: pitch, map, module table, progress
+├── README.md                  # course home: pitch, module table, progress
 ├── module-01-<slug>/
 │   ├── README.md              # module intro + lesson list
 │   ├── 01-<lesson-slug>.md
@@ -90,7 +89,7 @@ These all render natively on github.com - use them instead of plain prose wherev
 | "First do X, then Y..." | A numbered list or task list |
 
 > [!IMPORTANT]
-> Mermaid node labels containing parentheses or special characters need quoting: `A["setup() function"]`. Preview mentally for syntax errors - a broken diagram on the course map breaks the whole navigation experience.
+> Mermaid node labels containing parentheses or special characters need quoting: `A["setup() function"]`. Preview mentally for syntax errors - a broken diagram is worse than the prose it replaced.
 
 ## Quality bar
 
